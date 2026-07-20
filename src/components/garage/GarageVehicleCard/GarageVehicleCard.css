@@ -1,0 +1,273 @@
+/* ==========================================
+   GARAGE CARD
+========================================== */
+
+.garage-card {
+  background: #ffffff;
+
+  border-radius: 28px;
+
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
+
+  transition: all 0.35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .garage-card:hover {
+    transform: translateY(-8px);
+
+    box-shadow: 0 35px 70px rgba(0, 0, 0, 0.16);
+  }
+
+  .garage-card:hover .garage-card-image {
+    transform: scale(1.08);
+  }
+}
+
+/* ==========================================
+   IMAGE
+========================================== */
+
+.garage-image-wrapper {
+  height: clamp(180px, 30vw, 260px);
+
+  overflow: hidden;
+
+  background: linear-gradient(135deg, #f8fafc, #eef2f7);
+}
+
+.garage-card-image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform 0.5s ease;
+}
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.garage-card-content {
+  padding: clamp(20px, 3.5vw, 30px);
+
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+}
+
+.garage-brand {
+  align-self: flex-start;
+
+  padding: 7px 14px;
+
+  border-radius: 999px;
+
+  background: #111827;
+
+  color: white;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+
+  margin-bottom: 16px;
+}
+
+.garage-card-content h2 {
+  font-size: clamp(22px, 3.5vw, 32px);
+
+  color: #111827;
+
+  margin-bottom: 14px;
+
+  word-wrap: break-word; /* long model names shouldn't overflow narrow cards */
+}
+
+.garage-description {
+  color: #6b7280;
+
+  line-height: 1.8;
+
+  margin-bottom: clamp(20px, 3vw, 28px);
+
+  font-size: clamp(14px, 1.6vw, 16px);
+}
+
+/* ==========================================
+   SPECS
+========================================== */
+
+.garage-specs {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-bottom: clamp(20px, 3vw, 30px);
+}
+
+.garage-specs span {
+  padding: 7px 12px;
+
+  border-radius: 999px;
+
+  background: #f3f4f6;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  color: #374151;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.garage-footer {
+  margin-top: auto;
+}
+
+.garage-footer h3 {
+  font-size: clamp(22px, 3.5vw, 32px);
+
+  color: #2563eb;
+
+  margin-bottom: clamp(16px, 2.5vw, 25px);
+}
+
+/* ==========================================
+   ACTIONS
+========================================== */
+
+.garage-actions {
+  display: flex;
+
+  gap: 10px;
+}
+
+.garage-view-btn,
+.garage-config-btn {
+  flex: 1;
+
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 14px 10px;
+
+  border-radius: 14px;
+
+  text-decoration: none;
+
+  font-weight: 600;
+
+  font-size: clamp(14px, 1.6vw, 16px);
+
+  white-space: nowrap;
+
+  transition: 0.3s ease;
+}
+
+.garage-view-btn {
+  background: #111827;
+
+  color: white;
+}
+
+.garage-config-btn {
+  background: #2563eb;
+
+  color: white;
+}
+
+.garage-remove-btn {
+  width: 56px;
+  flex-shrink: 0;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background: #f3f4f6;
+
+  color: #dc2626;
+
+  cursor: pointer;
+
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  transition: 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .garage-view-btn:hover {
+    background: #1f2937;
+    transform: translateY(-2px);
+  }
+
+  .garage-config-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+  }
+
+  .garage-remove-btn:hover {
+    background: #dc2626;
+    color: white;
+    transform: scale(1.05);
+  }
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .garage-card-content {
+    padding: 22px;
+  }
+
+  .garage-actions {
+    flex-direction: column;
+  }
+
+  .garage-remove-btn {
+    width: 100%;
+    height: 52px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+  .garage-image-wrapper {
+    height: 200px;
+  }
+
+  .garage-card-content {
+    padding: 16px;
+  }
+
+  .garage-specs span {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+}

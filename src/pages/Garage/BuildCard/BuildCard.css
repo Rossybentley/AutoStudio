@@ -1,0 +1,90 @@
+.build-card {
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+.build-image {
+  width: 100%;
+  height: clamp(180px, 28vw, 230px);
+  object-fit: cover;
+}
+
+.build-info {
+  padding: clamp(20px, 3.5vw, 28px);
+}
+
+.build-info h3 {
+  color: #6b7280;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.build-info h2 {
+  margin: 10px 0 20px;
+  font-size: clamp(22px, 3.2vw, 28px);
+  line-height: 1.2;
+  word-wrap: break-word;
+}
+
+.build-info h1 {
+  margin: clamp(18px, 3vw, 25px) 0;
+  font-size: clamp(26px, 4vw, 34px);
+  color: #111827;
+  line-height: 1.2;
+  word-wrap: break-word;
+}
+
+.build-spec {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.build-spec p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #374151;
+  font-size: clamp(14px, 1.6vw, 16px);
+  flex-wrap: wrap;
+}
+
+.remove-build-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: #dc2626;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: clamp(14px, 1.6vw, 16px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  transition: 0.3s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .remove-build-btn:hover {
+    background: #b91c1c;
+  }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+  .build-info {
+    padding: 16px;
+  }
+
+  .build-image {
+    height: 170px;
+  }
+}

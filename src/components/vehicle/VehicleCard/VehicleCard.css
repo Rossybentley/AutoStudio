@@ -1,0 +1,364 @@
+/* ===========================
+   CARD
+=========================== */
+
+.vehicle-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  background: #ffffff;
+  border-radius: 28px;
+
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
+
+  transition: all 0.35s ease;
+
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vehicle-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.14);
+  }
+
+  .vehicle-card:hover .vehicle-image img {
+    transform: scale(1.08);
+  }
+}
+
+/* ===========================
+   IMAGE
+=========================== */
+
+.vehicle-image {
+  position: relative;
+  height: clamp(200px, 30vw, 260px);
+  overflow: hidden;
+  background: #f3f4f6;
+}
+
+.vehicle-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transition: transform 0.6s ease;
+}
+
+.vehicle-image::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(17, 24, 39, 0.45),
+    rgba(17, 24, 39, 0)
+  );
+
+  pointer-events: none;
+}
+
+/* ===========================
+   CARD ACTIONS (Favorite + Garage)
+=========================== */
+
+.card-actions {
+  position: absolute;
+
+  top: 16px;
+  right: 16px;
+
+  display: flex;
+  gap: 8px;
+
+  z-index: 20;
+}
+
+.favorite-btn,
+.garage-btn {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  color: #111827;
+
+  border: none;
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.92);
+
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .favorite-btn:hover {
+    color: #dc2626;
+    transform: scale(1.1);
+  }
+
+  .garage-btn:hover {
+    color: #2563eb;
+    transform: scale(1.1);
+  }
+}
+
+.favorite-btn.saved {
+  color: #dc2626;
+}
+.favorite-btn.saved:hover {
+  color: #b91c1c;
+}
+
+.garage-btn.saved {
+  color: #2563eb;
+}
+.garage-btn.saved:hover {
+  color: #1d4ed8;
+}
+
+/* ===========================
+   CONTENT
+=========================== */
+
+.vehicle-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  padding: clamp(20px, 3.5vw, 30px);
+}
+
+/* ===========================
+   BRAND
+=========================== */
+
+.vehicle-brand {
+  align-self: flex-start;
+
+  padding: 6px 14px;
+
+  border-radius: 999px;
+
+  background: #111827;
+  color: white;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  margin-bottom: 16px;
+}
+
+/* ===========================
+   TITLE
+=========================== */
+
+.vehicle-title {
+  font-size: clamp(22px, 3.5vw, 32px);
+  color: #111827;
+
+  margin-bottom: 15px;
+
+  line-height: 1.2;
+  word-wrap: break-word;
+}
+
+/* ===========================
+   DESCRIPTION
+=========================== */
+
+.vehicle-description {
+  color: #6b7280;
+
+  line-height: 1.8;
+
+  margin-bottom: clamp(20px, 3vw, 28px);
+
+  font-size: clamp(14px, 1.6vw, 16px);
+}
+
+/* ===========================
+   SPECS
+=========================== */
+
+.vehicle-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-bottom: clamp(24px, 3.5vw, 35px);
+}
+
+.vehicle-specs span {
+  padding: 8px 14px;
+
+  border-radius: 999px;
+
+  background: #f3f4f6;
+
+  color: #374151;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+.vehicle-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: auto;
+
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.vehicle-price {
+  font-size: clamp(24px, 3.2vw, 30px);
+  font-weight: 700;
+
+  color: #111827;
+}
+
+/* ===========================
+   ACTIONS
+=========================== */
+
+.vehicle-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ===========================
+   DETAILS BUTTON
+=========================== */
+
+.details-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 13px 20px;
+
+  border-radius: 999px;
+
+  background: #111827;
+  color: white;
+
+  text-decoration: none;
+  font-weight: 600;
+  font-size: clamp(14px, 1.6vw, 16px);
+  white-space: nowrap;
+
+  transition: 0.3s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .details-btn:hover {
+    background: #1f2937;
+    transform: translateX(3px);
+  }
+}
+
+/* ===========================
+   REMOVE BUTTON
+=========================== */
+
+.remove-overlay-btn {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  cursor: pointer;
+
+  color: #ef4444;
+
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+
+  transition: all 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .remove-overlay-btn:hover {
+    background: #ef4444;
+    color: white;
+    transform: scale(1.1);
+  }
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width: 900px) {
+  .vehicle-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .vehicle-actions {
+    width: 100%;
+  }
+
+  .details-btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+/* Small phones — vehicle-grid is 1fr here, card is nearly full viewport width */
+@media (max-width: 380px) {
+  .vehicle-content {
+    padding: 18px;
+  }
+
+  .card-actions {
+    top: 12px;
+    right: 12px;
+    gap: 6px;
+  }
+
+  .favorite-btn,
+  .garage-btn,
+  .remove-overlay-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .vehicle-specs span {
+    font-size: 11px;
+    padding: 7px 12px;
+  }
+}

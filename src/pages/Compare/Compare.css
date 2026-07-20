@@ -1,0 +1,251 @@
+/* ===========================
+   PAGE
+=========================== */
+
+.compare-page {
+  min-height: 100vh;
+  padding: clamp(100px, 14vw, 140px) clamp(20px, 6vw, 80px);
+  background: #f8fafc;
+}
+
+.compare-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.compare-header {
+  text-align: center;
+  margin-bottom: clamp(40px, 6vw, 70px);
+}
+
+.compare-header h1 {
+  font-size: clamp(32px, 6vw, 64px);
+  color: #111827;
+  margin-bottom: 18px;
+  letter-spacing: -1px;
+  line-height: 1.1;
+}
+
+.compare-header p {
+  max-width: 650px;
+  margin: 0 auto;
+  font-size: clamp(15px, 2vw, 20px);
+  color: #6b7280;
+  line-height: 1.8;
+}
+
+/* ===========================
+   SELECTORS
+=========================== */
+
+.compare-selectors {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(16px, 2.5vw, 25px);
+  margin-bottom: clamp(40px, 6vw, 70px);
+}
+
+.compare-selectors select {
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: 16px;
+  border: 1px solid #d1d5db;
+  background: white;
+  font-size: 16px; /* keep >=16px, prevents iOS zoom-on-focus */
+  color: #111827;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .compare-selectors select:hover {
+    border-color: #111827;
+  }
+}
+
+.compare-selectors select:focus {
+  border-color: #111827;
+  box-shadow: 0 0 0 4px rgba(17, 24, 39, 0.08);
+}
+
+/* ===========================
+   TABLE
+=========================== */
+
+.comparison-table {
+  background: white;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+}
+
+/* ===========================
+   ROWS
+=========================== */
+
+.comparison-row {
+  display: grid;
+  grid-template-columns: 220px 1fr 1fr;
+  align-items: center;
+}
+
+.comparison-row:not(:last-child) {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.comparison-row span,
+.comparison-row div {
+  padding: 22px 24px;
+}
+
+/* ===========================
+   HEADER ROW
+=========================== */
+
+.heading {
+  background: #111827;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.heading div {
+  font-size: clamp(17px, 2.2vw, 22px);
+  font-weight: 700;
+  text-align: center;
+}
+
+.heading div:first-child {
+  background: #111827;
+}
+
+/* ===========================
+   LABEL COLUMN
+=========================== */
+
+.comparison-row span:first-child {
+  font-weight: 700;
+  color: #111827;
+  background: #f9fafb;
+  font-size: clamp(14px, 1.6vw, 16px);
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.heading div:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+}
+
+/* ===========================
+   VALUE COLUMNS
+=========================== */
+
+.comparison-row span:nth-child(2),
+.comparison-row span:nth-child(3) {
+  text-align: center;
+  color: #374151;
+  font-weight: 600;
+  font-size: clamp(15px, 1.8vw, 17px);
+}
+
+/* ===========================
+   HOVER EFFECT
+=========================== */
+
+@media (hover: hover) and (pointer: fine) {
+  .comparison-row:hover {
+    background: rgba(37, 99, 235, 0.03);
+  }
+}
+
+/* ===========================
+   EMPTY STATE
+=========================== */
+
+.compare-empty {
+  margin-top: clamp(50px, 8vw, 80px);
+  text-align: center;
+  padding: clamp(50px, 8vw, 80px) clamp(24px, 4vw, 40px);
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+}
+
+.compare-empty h2 {
+  font-size: clamp(26px, 4vw, 34px);
+  color: #111827;
+  margin-bottom: 18px;
+}
+
+.compare-empty p {
+  color: #6b7280;
+  font-size: clamp(15px, 1.8vw, 18px);
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width: 1000px) {
+  .compare-selectors {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison-table {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    /* momentum scroll on iOS */
+    scroll-snap-type: x proximity;
+  }
+
+  .comparison-row {
+    min-width: 640px;
+  }
+
+  .comparison-row span:nth-child(2),
+  .comparison-row span:nth-child(3) {
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .comparison-row {
+    min-width: 560px;
+    grid-template-columns: 150px 1fr 1fr;
+  }
+
+  .comparison-row span,
+  .comparison-row div {
+    padding: 16px 14px;
+  }
+
+  .heading div {
+    font-size: 15px;
+  }
+
+  .comparison-row span:first-child {
+    font-size: 13px;
+  }
+
+  .comparison-row span:nth-child(2),
+  .comparison-row span:nth-child(3) {
+    font-size: 14px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+  .comparison-row {
+    min-width: 480px;
+    grid-template-columns: 120px 1fr 1fr;
+  }
+}

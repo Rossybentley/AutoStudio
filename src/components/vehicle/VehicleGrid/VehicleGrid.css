@@ -1,0 +1,17 @@
+.vehicle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+  align-items: start;
+}
+
+/* centering helper when used alone */
+.vehicle-grid.center {
+  justify-items: center;
+}
+
+@media (max-width: 480px) {
+  .vehicle-grid {
+    gap: 12px;
+  }
+}

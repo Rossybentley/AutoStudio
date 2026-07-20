@@ -1,0 +1,302 @@
+.configurator-page {
+  min-height: 100vh;
+  padding: 140px 80px;
+  background: #f8fafc;
+}
+
+.configurator-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.save-build-btn {
+  margin-top: 30px;
+
+  width: 100%;
+
+  padding: 18px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background: #111827;
+
+  color: white;
+
+  font-size: 17px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.save-build-btn:hover {
+  background: #1f2937;
+
+  transform: translateY(-3px);
+}
+/* ==========================
+   HEADER
+========================== */
+
+.configurator-header {
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+.configurator-header span {
+  display: inline-block;
+
+  padding: 8px 18px;
+
+  border-radius: 999px;
+
+  background: #111827;
+
+  color: white;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+
+  margin-bottom: 20px;
+}
+
+.configurator-header h1 {
+  font-size: 64px;
+
+  color: #111827;
+
+  margin-bottom: 20px;
+
+  letter-spacing: -2px;
+}
+
+.configurator-header p {
+  color: #6b7280;
+
+  font-size: 20px;
+}
+
+/* ==========================
+   MAIN LAYOUT
+========================== */
+
+.configurator-layout {
+  display: grid;
+
+  grid-template-columns: 1.5fr 0.8fr;
+
+  gap: 60px;
+
+  align-items: center;
+}
+
+/* ==========================
+   VEHICLE DISPLAY
+========================== */
+
+.configurator-image {
+  background: white;
+
+  border-radius: 35px;
+
+  min-height: 650px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  padding: 50px;
+
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.08);
+
+  overflow: hidden;
+}
+
+.configurator-image img {
+  width: 100%;
+
+  max-width: 850px;
+
+  object-fit: contain;
+
+  transition: transform 0.5s ease;
+}
+
+.configurator-image:hover img {
+  transform: scale(1.04);
+}
+
+/* ==========================
+   OPTIONS PANEL
+========================== */
+
+.configurator-options {
+  background: rgba(255, 255, 255, 0.75);
+
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+
+  border-radius: 30px;
+
+  padding: 40px;
+
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.12);
+}
+
+/* ==========================
+   OPTION GROUP
+========================== */
+
+.option-group {
+  margin-bottom: 45px;
+}
+
+.option-group h3 {
+  font-size: 22px;
+
+  color: #111827;
+
+  margin-bottom: 25px;
+}
+
+/* ==========================
+   COLORS
+========================== */
+
+.color-options {
+  display: flex;
+
+  gap: 18px;
+}
+
+.color {
+  width: 50px;
+
+  height: 50px;
+
+  border-radius: 50%;
+
+  border: 3px solid transparent;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.color:hover {
+  transform: scale(1.1);
+}
+
+.color.active {
+  border-color: #111827;
+
+  transform: scale(1.15);
+}
+
+/* ==========================
+   WHEELS
+========================== */
+
+.wheel {
+  width: 100%;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 18px 20px;
+
+  margin-bottom: 15px;
+
+  border-radius: 16px;
+
+  border: 1px solid #e5e7eb;
+
+  background: white;
+
+  cursor: pointer;
+
+  font-size: 16px;
+
+  font-weight: 600;
+
+  transition: all 0.3s ease;
+}
+
+.wheel:hover {
+  transform: translateY(-3px);
+}
+
+.wheel.active {
+  background: #111827;
+
+  color: white;
+
+  border-color: #111827;
+}
+
+/* ==========================
+   PRICE
+========================== */
+
+.price-summary {
+  margin-top: 50px;
+
+  padding-top: 30px;
+
+  border-top: 1px solid #e5e7eb;
+}
+
+.price-summary p {
+  color: #6b7280;
+
+  font-size: 16px;
+
+  margin-bottom: 10px;
+}
+
+.price-summary h2 {
+  font-size: 42px;
+
+  color: #111827;
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media (max-width: 1100px) {
+  .configurator-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .configurator-image {
+    min-height: 450px;
+  }
+}
+
+@media (max-width: 700px) {
+  .configurator-page {
+    padding: 120px 20px;
+  }
+
+  .configurator-header h1 {
+    font-size: 42px;
+  }
+
+  .configurator-options {
+    padding: 25px;
+  }
+}

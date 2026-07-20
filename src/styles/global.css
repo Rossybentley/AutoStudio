@@ -1,0 +1,68 @@
+@import "./reset.css";
+@import "./variables.css";
+
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  background: var(--background);
+  color: var(--text);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Responsive defaults */
+html {
+  font-size: 16px;
+}
+body {
+  font-size: var(--type-base);
+}
+
+img,
+picture,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Fluid headings */
+h1 {
+  font-size: clamp(1.5rem, 1rem + 3vw, 2.5rem);
+  margin: 0;
+}
+h2 {
+  font-size: clamp(1.25rem, 0.9rem + 2.2vw, 1.8rem);
+  margin: 0;
+}
+
+/* Utility responsive helpers */
+.flex {
+  display: flex;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+}

@@ -1,0 +1,141 @@
+/* ==========================================
+   PAGE
+========================================== */
+
+.favorites-page {
+  min-height: 100vh;
+  padding: 140px 80px;
+  background: #f8fafc;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.favorites-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 60px;
+}
+
+.favorites-header h1 {
+  font-size: 52px;
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.favorites-header p {
+  font-size: 18px;
+  color: #6b7280;
+}
+
+/* ==========================================
+   CLEAR BUTTON
+========================================== */
+
+.clear-btn {
+  padding: 16px 30px;
+
+  border: none;
+  border-radius: 14px;
+
+  background: #111827;
+  color: white;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.clear-btn:hover {
+  background: #1f2937;
+  transform: translateY(-3px);
+}
+
+/* ==========================================
+   GRID
+========================================== */
+
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 35px;
+}
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.empty-favorites {
+  max-width: 650px;
+  margin: 140px auto;
+
+  text-align: center;
+}
+
+.empty-favorites h1 {
+  font-size: 54px;
+  color: #111827;
+  margin-bottom: 20px;
+}
+
+.empty-favorites p {
+  font-size: 18px;
+  color: #6b7280;
+  line-height: 1.8;
+  margin-bottom: 40px;
+}
+
+.browse-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 18px 38px;
+
+  border-radius: 14px;
+
+  background: #111827;
+  color: white;
+
+  text-decoration: none;
+  font-weight: 600;
+
+  transition: all 0.3s ease;
+}
+
+.browse-btn:hover {
+  background: #1f2937;
+  transform: translateY(-4px);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 992px) {
+  .favorites-page {
+    padding: 120px 30px;
+  }
+
+  .favorites-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .favorites-header h1 {
+    font-size: 40px;
+  }
+
+  .favorites-grid {
+    grid-template-columns: 1fr;
+  }
+}

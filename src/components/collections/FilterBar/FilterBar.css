@@ -1,0 +1,187 @@
+/* ==========================================
+   FILTER BAR
+========================================== */
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px, 2vw, 20px);
+
+  margin: clamp(30px, 6vw, 50px) 0 clamp(40px, 7vw, 70px);
+
+  padding: clamp(16px, 2.5vw, 22px) clamp(16px, 3vw, 28px);
+
+  background: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255, 255, 255, 0.7);
+
+  border-radius: clamp(16px, 2vw, 24px);
+
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+}
+
+/* ==========================================
+   SEARCH
+========================================== */
+
+.search-box {
+  flex: 1;
+  min-width: 0; /* prevents flex overflow on small screens */
+}
+
+.search-box input {
+  width: 100%;
+
+  height: clamp(48px, 6vw, 56px);
+
+  padding: 0 clamp(14px, 2vw, 20px);
+
+  border: 2px solid transparent;
+  border-radius: 14px;
+
+  background: #f8fafc;
+
+  font-size: 16px; /* keep >=16px to prevent iOS zoom-on-focus */
+
+  color: #111827;
+
+  transition: all 0.3s ease;
+}
+
+.search-box input::placeholder {
+  color: #9ca3af;
+}
+
+.search-box input:focus {
+  outline: none;
+
+  border-color: #111827;
+
+  background: white;
+
+  box-shadow: 0 0 0 5px rgba(17, 24, 39, 0.08);
+}
+
+/* ==========================================
+   SELECTS
+========================================== */
+
+.filter-bar select {
+  flex: 1 1 180px;
+  min-width: 0;
+  max-width: 220px;
+
+  height: clamp(48px, 6vw, 56px);
+
+  padding: 0 clamp(14px, 2vw, 18px);
+
+  border: 2px solid transparent;
+  border-radius: 14px;
+
+  background: #f8fafc;
+
+  font-size: 15px;
+
+  color: #111827;
+
+  cursor: pointer;
+
+  transition: 0.3s ease;
+}
+
+.filter-bar select:focus {
+  outline: none;
+
+  border-color: #111827;
+
+  background: white;
+
+  box-shadow: 0 0 0 5px rgba(17, 24, 39, 0.08);
+}
+
+/* ==========================================
+   HOVER (skip on touch devices)
+========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  .search-box input:hover,
+  .filter-bar select:hover {
+    background: white;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+/* Tablets and small laptops */
+@media (max-width: 1024px) {
+  .filter-bar {
+    flex-wrap: wrap;
+  }
+
+  .search-box {
+    flex: 1 1 100%;
+  }
+
+  .filter-bar select {
+    flex: 1 1 calc(50% - 10px);
+    max-width: none;
+  }
+}
+
+/* Tablets portrait / large phones */
+@media (max-width: 768px) {
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box,
+  .filter-bar select {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .filter-bar {
+    padding: 14px;
+    border-radius: 16px;
+    gap: 10px;
+  }
+
+  .search-box input,
+  .filter-bar select {
+    height: 48px;
+    font-size: 15px;
+  }
+
+  .filter-bar select {
+    padding: 0 12px;
+  }
+}
+
+/* Very small / older devices */
+@media (max-width: 360px) {
+  .filter-bar {
+    padding: 12px;
+  }
+
+  .search-box input,
+  .filter-bar select {
+    height: 46px;
+  }
+}
+
+/* Landscape phones (short viewport height) */
+@media (max-height: 480px) and (orientation: landscape) {
+  .filter-bar {
+    margin: 16px 0 24px;
+  }
+}

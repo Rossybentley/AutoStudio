@@ -1,0 +1,438 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 clamp(20px, 5vw, 60px);
+  transition: all 0.35s ease;
+  z-index: 1000;
+}
+
+.scrolled {
+  background: rgba(255, 255, 255, 0.8);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.logo {
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 700;
+}
+
+.logo a {
+  color: #111827;
+}
+
+nav {
+  display: flex;
+  gap: clamp(20px, 3vw, 40px);
+}
+
+/* Hide mobile-only actions by default; enable inside mobile media query */
+.nav-mobile-actions {
+  display: none;
+}
+
+.mobile-label {
+  display: none;
+}
+
+nav a {
+  color: #555;
+  font-weight: 500;
+  transition: 0.3s;
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  nav a:hover {
+    color: #111;
+  }
+}
+
+nav a.active {
+  color: #111;
+  font-weight: 700;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  gap: 8px;
+
+  color: #666;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 0;
+  height: 2px;
+  background-color: #dc2626;
+  transition: width 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  .nav-link:hover {
+    color: #111827;
+  }
+}
+
+.active-link {
+  color: #111827;
+  font-weight: 700;
+}
+
+.active-link::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #dc2626;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.5vw, 15px);
+}
+
+.navbar-actions button {
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: #f3f3f3;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .navbar-actions button:hover {
+    background: #111;
+    color: white;
+    transform: translateY(-2px);
+  }
+}
+
+.garage-count {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 22px;
+  height: 22px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: #111827;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.nav-favorite-btn {
+  position: relative;
+
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 50%;
+  background: #f3f3f3;
+
+  color: #111827;
+  font-size: 18px;
+
+  text-decoration: none;
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-favorite-btn:hover {
+    background: #111;
+    color: white;
+    transform: translateY(-2px);
+  }
+}
+
+.nav-favorite-btn .garage-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+
+  width: 18px;
+  height: 18px;
+
+  margin-left: 0;
+
+  font-size: 10px;
+}
+
+/* ==========================================
+   MOBILE NAV TOGGLE
+   Assumes a hamburger button (.nav-toggle) and
+   a state class (.nav-open) added to .navbar or
+   nav when the menu is expanded via JS.
+========================================== */
+
+.nav-toggle {
+  display: none;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: #f3f3f3;
+  cursor: pointer;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+/* Tablets */
+@media (max-width: 900px) {
+  nav {
+    gap: clamp(14px, 2vw, 20px);
+  }
+}
+
+/* Collapse to hamburger menu */
+@media (max-width: 768px) {
+  .navbar {
+    height: 72px;
+    padding: 0 20px;
+  }
+
+  .nav-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  nav {
+    position: fixed;
+    top: 72px;
+    left: 0;
+    width: 100%;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+
+    background: rgba(255, 255, 255, 0.97);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+
+    transition:
+      max-height 0.35s ease,
+      opacity 0.25s ease,
+      transform 0.28s ease;
+    transform: translateY(-8px);
+  }
+
+  .navbar.nav-open nav {
+    max-height: calc(100vh - 72px);
+    opacity: 1;
+    overflow-y: auto;
+    transform: translateY(0);
+  }
+
+  /* Hide desktop actions on mobile; they'll appear inside nav */
+  .navbar-actions {
+    display: none;
+  }
+
+  /* Mobile actions inside nav */
+  .nav-mobile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px 24px;
+    width: 100%;
+    border-top: 1px solid rgba(0, 0, 0, 0.04);
+  }
+
+  .nav-mobile-actions button,
+  .nav-mobile-actions .nav-favorite-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #f3f3f3;
+    color: #111827;
+    width: auto;
+  }
+
+  .mobile-label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* entry animation for links and actions */
+  .navbar.nav-open nav .nav-link,
+  .navbar.nav-open .nav-mobile-actions > * {
+    animation: slideIn 320ms ease both;
+  }
+
+  .navbar.nav-open .nav-mobile-actions > * {
+    animation-delay: 120ms;
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  nav a,
+  .nav-link {
+    width: 100%;
+    padding: 16px 24px;
+    font-size: 17px;
+  }
+
+  .nav-link::after,
+  .active-link::after {
+    display: none; /* underline indicator doesn't suit a full-width row */
+  }
+
+  .active-link {
+    background: #f8fafc;
+  }
+
+  .navbar-actions {
+    gap: 8px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+  .logo {
+    font-size: 20px;
+  }
+
+  .navbar-actions button,
+  .nav-favorite-btn,
+  .nav-toggle {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+}
+
+/* ==========================================
+   HAMBURGER ICON
+========================================== */
+
+.nav-toggle {
+  display: none;
+  position: absolute;
+  right: clamp(16px, 4vw, 48px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1100;
+
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+
+  border: none;
+  border-radius: 50%;
+  background: #f3f3f3;
+
+  cursor: pointer;
+
+  align-items: center;
+  justify-content: center;
+}
+
+.hamburger {
+  position: relative;
+  width: 20px;
+  height: 14px;
+}
+
+.hamburger span {
+  position: absolute;
+  left: 0;
+
+  width: 100%;
+  height: 2px;
+
+  background: #111827;
+  border-radius: 2px;
+
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease,
+    top 0.3s ease;
+}
+
+.hamburger span:nth-child(1) {
+  top: 0;
+}
+
+.hamburger span:nth-child(2) {
+  top: 6px;
+}
+
+.hamburger span:nth-child(3) {
+  top: 12px;
+}
+
+/* Morph to X when open */
+.navbar.nav-open .hamburger span:nth-child(1) {
+  top: 6px;
+  transform: rotate(45deg);
+}
+
+.navbar.nav-open .hamburger span:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar.nav-open .hamburger span:nth-child(3) {
+  top: 6px;
+  transform: rotate(-45deg);
+}
+
+/* Show hamburger only when nav collapses */
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: flex;
+  }
+}
