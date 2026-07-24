@@ -1,8 +1,14 @@
 import "./VehicleCard.css";
 
 import { motion } from "framer-motion";
-import { FaArrowRight, FaCar, FaHeart, FaTrash } from "react-icons/fa";
-import { Link } from "react-router-dom";
+import {
+  FaArrowRight,
+  FaBalanceScale,
+  FaCar,
+  FaHeart,
+  FaTrash,
+} from "react-icons/fa";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -19,14 +25,20 @@ import {
   toggleFavorite as toggleFavoriteStatus,
 } from "../../../utils/favorites";
 
+import { addToCompare, isInCompare } from "../../../utils/compare";
+
 interface VehicleCardProps {
   vehicle: Vehicle;
   onRemove?: (id: number) => void;
 }
 
 export default function VehicleCard({ vehicle, onRemove }: VehicleCardProps) {
+  const navigate = useNavigate();
   const [saved, setSaved] = useState(() => isInGarage(vehicle.id));
   const [favorite, setFavorite] = useState(() => isFavorite(vehicle.id));
+  const [compareSelected, setCompareSelected] = useState(() =>
+    isInCompare(vehicle.id),
+  );
 
   function handleFavoriteClick() {
     const added = toggleFavoriteStatus(vehicle);
@@ -52,6 +64,18 @@ export default function VehicleCard({ vehicle, onRemove }: VehicleCardProps) {
     addToGarage(vehicle);
     toast.success(`${vehicle.name} added to Garage`);
     setSaved(true);
+  }
+
+  function handleCompareClick() {
+    const added = addToCompare(vehicle);
+    setCompareSelected(isInCompare(vehicle.id));
+    navigate("/compare");
+
+    if (added) {
+      toast.success(`${vehicle.name} added to Compare.`);
+    } else {
+      toast.info(`${vehicle.name} is already in Compare.`);
+    }
   }
 
   function handleRemoveClick() {
@@ -91,6 +115,15 @@ export default function VehicleCard({ vehicle, onRemove }: VehicleCardProps) {
           aria-pressed={saved}
         >
           <FaCar />
+        </button>
+
+        <button
+          className={`compare-btn ${compareSelected ? "saved" : ""}`}
+          onClick={handleCompareClick}
+          aria-label={compareSelected ? "View comparison" : "Compare vehicle"}
+          aria-pressed={compareSelected}
+        >
+          <FaBalanceScale />
         </button>
       </div>
 

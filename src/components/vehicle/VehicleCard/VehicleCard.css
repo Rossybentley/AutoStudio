@@ -80,7 +80,8 @@
 }
 
 .favorite-btn,
-.garage-btn {
+.garage-btn,
+.compare-btn {
   width: 42px;
   height: 42px;
   flex-shrink: 0;
@@ -113,6 +114,11 @@
     color: #2563eb;
     transform: scale(1.1);
   }
+
+  .compare-btn:hover {
+    color: #7c3aed;
+    transform: scale(1.1);
+  }
 }
 
 .favorite-btn.saved {
@@ -127,6 +133,13 @@
 }
 .garage-btn.saved:hover {
   color: #1d4ed8;
+}
+
+.compare-btn.saved {
+  color: #7c3aed;
+}
+.compare-btn.saved:hover {
+  color: #6d28d9;
 }
 
 /* ===========================

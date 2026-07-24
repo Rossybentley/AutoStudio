@@ -11,6 +11,7 @@ import { vehicles } from "../../data/vehicles";
 import { motion } from "framer-motion";
 import SpecCard from "../../components/vehicle/SpecCard/SpecCard";
 import { addToGarage } from "../../utils/garage";
+import { addToCompare } from "../../utils/compare";
 import { toast } from "sonner";
 
 export default function Vehicle() {
@@ -52,6 +53,17 @@ export default function Vehicle() {
       toast.success(`${vehicle!.name} added to Garage.`);
     } else {
       toast.info(`${vehicle!.name} is already in your Garage.`);
+    }
+  }
+
+  function handleCompareVehicle() {
+    const added = addToCompare(vehicle!);
+    navigate("/compare");
+
+    if (added) {
+      toast.success(`${vehicle!.name} added to Compare.`);
+    } else {
+      toast.info(`${vehicle!.name} is already in Compare.`);
     }
   }
   return (
@@ -115,7 +127,12 @@ export default function Vehicle() {
                 Add to Garage
               </button>
 
-              <button className="secondary-action">Compare Vehicle</button>
+              <button
+                className="secondary-action"
+                onClick={handleCompareVehicle}
+              >
+                Compare Vehicle
+              </button>
             </div>
           </aside>
         </div>

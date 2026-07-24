@@ -1,16 +1,29 @@
 import "./Compare.css";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { vehicles } from "../../data/vehicles";
+import { getCompare, saveCompare } from "../../utils/compare";
 
 export default function Compare() {
-  const [firstId, setFirstId] = useState<number | null>(null);
-  const [secondId, setSecondId] = useState<number | null>(null);
+  const [firstId, setFirstId] = useState<number | null>(
+    () => getCompare()[0]?.id ?? null,
+  );
+  const [secondId, setSecondId] = useState<number | null>(
+    () => getCompare()[1]?.id ?? null,
+  );
 
   const firstVehicle = vehicles.find((vehicle) => vehicle.id === firstId);
 
   const secondVehicle = vehicles.find((vehicle) => vehicle.id === secondId);
+
+  useEffect(() => {
+    const selectedVehicles = vehicles.filter((vehicle) => {
+      return vehicle.id === firstId || vehicle.id === secondId;
+    });
+
+    saveCompare(selectedVehicles);
+  }, [firstId, secondId]);
 
   return (
     <section className="compare-page">
@@ -23,12 +36,23 @@ export default function Compare() {
       <div className="compare-selectors">
         <select
           value={firstId ?? ""}
-          onChange={(event) => setFirstId(Number(event.target.value))}
+          onChange={(event) => {
+            const nextValue = Number(event.target.value);
+            setFirstId(nextValue || null);
+
+            if (nextValue && nextValue === secondId) {
+              setSecondId(null);
+            }
+          }}
         >
           <option value="">Select first vehicle</option>
 
           {vehicles.map((vehicle) => (
-            <option key={vehicle.id} value={vehicle.id}>
+            <option
+              key={vehicle.id}
+              value={vehicle.id}
+              disabled={vehicle.id === secondId}
+            >
               {vehicle.brand} {vehicle.name}
             </option>
           ))}
@@ -36,12 +60,23 @@ export default function Compare() {
 
         <select
           value={secondId ?? ""}
-          onChange={(event) => setSecondId(Number(event.target.value))}
+          onChange={(event) => {
+            const nextValue = Number(event.target.value);
+            setSecondId(nextValue || null);
+
+            if (nextValue && nextValue === firstId) {
+              setFirstId(null);
+            }
+          }}
         >
           <option value="">Select second vehicle</option>
 
           {vehicles.map((vehicle) => (
-            <option key={vehicle.id} value={vehicle.id}>
+            <option
+              key={vehicle.id}
+              value={vehicle.id}
+              disabled={vehicle.id === firstId}
+            >
               {vehicle.brand} {vehicle.name}
             </option>
           ))}
